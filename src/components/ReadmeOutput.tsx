@@ -34,7 +34,7 @@ export default function ReadmeOutput({ readme }: ReadmeOutputProps) {
           Preview
         </button>
       </div>
-      <div className="bg-gray-700 p-4 rounded-b h-96 overflow-auto">
+      <div className="bg-gray-700 p-4 rounded-md border border-transparent h-96 overflow-auto">
         {activeTab === "markdown" ? (
           <pre className="font-mono text-sm whitespace-pre-wrap">{readme}</pre>
         ) : (
