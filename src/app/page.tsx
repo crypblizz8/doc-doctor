@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
 import CodeInput from "../components/CodeInput";
 import ReadmeOutput from "../components/ReadmeOutput";
+
+import React, { useState } from "react";
 
 export default function Home() {
   const [code, setCode] = useState("");
@@ -27,6 +28,7 @@ export default function Home() {
       }
 
       const data = await response.json();
+      console.log("data", data);
       setReadme(data.readme);
     } catch (err) {
       setError(
@@ -39,18 +41,42 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen p-4">
-      <main className="max-w-6xl mx-auto">
-        <h1 className="text-3xl font-bold text-center mb-8">
-          README Generator
-        </h1>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <CodeInput code={code} setCode={setCode} />
-          <ReadmeOutput readme={readme} />
+    <div className="min-h-screen bg-gradient-to-b from-gray-100 to-white p-8">
+      <header className="flex justify-between items-center mb-8">
+        <div className="flex items-center">
+          <span className="text-purple-600 text-4xl mr-2">💊</span>
+          <h1 className="text-3xl font-bold text-gray-900">Doc Doctor</h1>
         </div>
-        {error && <p className="text-red-500 mt-4">{error}</p>}
+        <a
+          href="https://github.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center px-4 py-2 bg-gray-200 text-gray-700 rounded-full hover:bg-gray-300 transition-colors duration-200 ease-in-out"
+        >
+          <svg
+            className="w-5 h-5 mr-2"
+            fill="currentColor"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              fillRule="evenodd"
+              clipRule="evenodd"
+              d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.48 0-.237-.009-.866-.014-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.03-2.682-.103-.253-.447-1.27.098-2.646 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.376.202 2.393.1 2.646.64.698 1.028 1.591 1.028 2.682 0 3.841-2.337 4.687-4.565 4.935.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12c0-5.523-4.477-10-10-10z"
+            />
+          </svg>
+          GitHub Repo
+        </a>
+      </header>
+
+      <main className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <CodeInput code={code} setCode={setCode} />
+        <ReadmeOutput readme={readme} />
+      </main>
+
+      <div className="flex justify-center mt-8">
         <button
-          className={`mt-4 px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition-colors ${
+          className={`px-6 py-3 bg-purple-600 text-white rounded-md hover:bg-purple-700 transition-colors ${
             isLoading ? "opacity-50 cursor-not-allowed" : ""
           }`}
           onClick={generateReadme}
@@ -58,7 +84,7 @@ export default function Home() {
         >
           {isLoading ? "Generating..." : "Generate README"}
         </button>
-      </main>
+      </div>
     </div>
   );
 }
