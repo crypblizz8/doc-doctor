@@ -48,7 +48,6 @@ export default function CodePromptInput({
             language="typescript"
             placeholder="Enter your TypeScript code here."
             onChange={(evn) => setCode(evn.target.value)}
-            // padding={15}
             style={{
               fontSize: 14,
               color: "#1a202c",
