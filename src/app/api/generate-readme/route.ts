@@ -1,13 +1,14 @@
 import { NextResponse } from "next/server";
 
 export async function POST(request: Request) {
-  const { code } = await request.json();
+  try {
+    const { code } = await request.json();
 
-  if (!code) {
-    return NextResponse.json({ message: "Code is required" }, { status: 400 });
-  }
+    if (!code) {
+      return NextResponse.json({ error: "Code is required" }, { status: 400 });
+    }
 
-  const prompt = `Analyze the following code and create a detailed README.md with the following sections:
+    const prompt = `Analyze the following code and create a detailed README.md with the following sections:
 1. Project Title
 2. Description
 3. Installation
@@ -20,7 +21,6 @@ export async function POST(request: Request) {
 Code:
 ${code}`;
 
-  try {
     const response = await fetch(
       "https://api.groq.com/openai/v1/chat/completions",
       {
@@ -39,7 +39,12 @@ ${code}`;
     );
 
     if (!response.ok) {
-      throw new Error("Failed to generate README");
+      const errorData = await response.text();
+      console.error("Groq API error:", errorData);
+      return NextResponse.json(
+        { error: "Failed to generate README" },
+        { status: 500 }
+      );
     }
 
     const data = await response.json();
@@ -47,9 +52,9 @@ ${code}`;
 
     return NextResponse.json({ readme: generatedReadme });
   } catch (error) {
-    console.error("Error generating README:", error);
+    console.error("Error in generate-readme API route:", error);
     return NextResponse.json(
-      { message: "Error generating README" },
+      { error: "Internal server error" },
       { status: 500 }
     );
   }
