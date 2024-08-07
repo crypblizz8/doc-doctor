@@ -1,13 +1,25 @@
 "use client";
 
 import CodeInput from "../components/CodeInput";
+import CodePromptInput from "../components/CodePromptInput";
 import ReadmeOutput from "../components/ReadmeOutput";
 
 import React, { useState } from "react";
 
+const defaultPrompt = `Analyze the following code and create a detailed README.md with the following sections:
+1. Project Title
+2. Description
+3. Installation
+4. Usage
+5. API Reference (if applicable)
+6. Contributing Guidelines
+7. License
+`;
+
 export default function Home() {
   const [code, setCode] = useState("");
   const [readme, setReadme] = useState("");
+  const [prompt, setPrompt] = useState(defaultPrompt);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -20,7 +32,7 @@ export default function Home() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ code }),
+        body: JSON.stringify({ code, prompt }),
       });
 
       if (!response.ok) {
@@ -70,7 +82,13 @@ export default function Home() {
       </header>
 
       <main className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <CodeInput code={code} setCode={setCode} />
+        {/* <CodeInput code={code} setCode={setCode} /> */}
+        <CodePromptInput
+          code={code}
+          setCode={setCode}
+          prompt={prompt}
+          setPrompt={setPrompt}
+        />
         <ReadmeOutput readme={readme} />
       </main>
 

@@ -1,14 +1,6 @@
 import { NextResponse } from "next/server";
 
-export async function POST(request: Request) {
-  try {
-    const { code } = await request.json();
-
-    if (!code) {
-      return NextResponse.json({ error: "Code is required" }, { status: 400 });
-    }
-
-    const prompt = `Analyze the following code and create a detailed README.md with the following sections:
+const defaultPrompt = `Analyze the following code and create a detailed README.md with the following sections:
 1. Project Title
 2. Description
 3. Installation
@@ -16,10 +8,17 @@ export async function POST(request: Request) {
 5. API Reference (if applicable)
 6. Contributing Guidelines
 7. License
-8. Contact Information
+8. Contact Information`;
 
-Code:
-${code}`;
+export async function POST(request: Request) {
+  try {
+    const { code, prompt = defaultPrompt } = await request.json();
+
+    if (!code) {
+      return NextResponse.json({ error: "Code is required" }, { status: 400 });
+    }
+
+    const fullPrompt = `${prompt}\n\nCode:\n${code}`;
 
     const response = await fetch(
       "https://api.groq.com/openai/v1/chat/completions",
@@ -31,7 +30,7 @@ ${code}`;
         },
         body: JSON.stringify({
           model: "llama-3.1-8b-instant",
-          messages: [{ role: "user", content: prompt }],
+          messages: [{ role: "user", content: fullPrompt }],
           temperature: 0.7,
           max_tokens: 1000,
         }),
