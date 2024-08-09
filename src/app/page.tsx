@@ -1,8 +1,8 @@
 "use client";
 
-import CodeInput from "../components/CodeInput";
 import CodePromptInput from "../components/CodePromptInput";
 import ReadmeOutput from "../components/ReadmeOutput";
+// import Head from "next/head";
 
 import React, { useState } from "react";
 
@@ -54,6 +54,13 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-gray-100 to-white p-8">
+      {/* <Head>
+        <script
+          defer
+          data-domain="docdoctor.io"
+          src="https://plausible.io/js/script.js"
+        />
+      </Head> */}
       <header className="flex justify-between items-center mb-8">
         <div className="flex items-center">
           <span className="text-purple-600 text-4xl mr-2">💊</span>

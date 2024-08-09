@@ -19,6 +19,10 @@ export default function CodePromptInput({
   return (
     <div className="bg-white rounded-lg shadow-md p-6">
       <h2 className="text-xl font-semibold text-gray-900 mb-4">Input</h2>
+      <p className="text-sm font-light text-gray-900 mb-4">
+        Add in your example code to generate documentation. You can also
+        customize your documentation prompt.
+      </p>
       <div className="flex mb-4">
         <button
           className={`px-4 py-2 rounded-tl-md rounded-bl-md ${
