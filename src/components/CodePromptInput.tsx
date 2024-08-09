@@ -46,7 +46,7 @@ export default function CodePromptInput({
           <CodeEditor
             value={code}
             language="typescript"
-            placeholder="Enter your TypeScript code here."
+            placeholder="Enter your example code here."
             onChange={(evn) => setCode(evn.target.value)}
             style={{
               fontSize: 14,

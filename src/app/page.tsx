@@ -59,7 +59,7 @@ export default function Home() {
           <span className="text-purple-600 text-4xl mr-2">💊</span>
           <h1 className="text-3xl font-bold text-gray-900">Doc Doctor</h1>
         </div>
-        <a
+        {/* <a
           href="https://github.com"
           target="_blank"
           rel="noopener noreferrer"
@@ -78,7 +78,7 @@ export default function Home() {
             />
           </svg>
           GitHub Repo
-        </a>
+        </a> */}
       </header>
 
       <main className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -129,6 +129,17 @@ export default function Home() {
           )}
         </button>
       </div>
+      <footer className="mt-8 text-center text-gray-600">
+        Created by{" "}
+        <a
+          href="https://twitter.com/crypblizz"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-grey-600 underline"
+        >
+          Tom Terado (X)
+        </a>
+      </footer>
     </div>
   );
 }
