@@ -1,5 +1,11 @@
 import { Metadata } from "next";
 import "./globals.css";
+import posthog from "posthog-js";
+
+posthog.init(process.env.NEXT_PUBLIC_POSTHOG_API_KEY!, {
+  api_host: "https://eu.i.posthog.com",
+  person_profiles: "identified_only", // or 'always' to create profiles for anonymous users as well
+});
 
 export const metadata: Metadata = {
   title: "Doc Doctor",
