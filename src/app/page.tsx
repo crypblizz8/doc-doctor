@@ -144,7 +144,7 @@ export default function Home() {
           rel="noopener noreferrer"
           className="text-grey-600 underline"
         >
-          Tom Terado (X)
+          Tom Terado / crypblizz (X)
         </a>
       </footer>
     </div>
