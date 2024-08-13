@@ -7,10 +7,14 @@ interface ReadmeOutputProps {
 
 export default function ReadmeOutput({ readme }: ReadmeOutputProps) {
   const [activeTab, setActiveTab] = useState("markdown");
+  const [copyStatus, setCopyStatus] = useState("Copy");
 
   const copyToClipboard = () => {
     navigator.clipboard.writeText(readme);
-    // You might want to add a visual feedback for successful copy
+    setCopyStatus("Copied");
+    setTimeout(() => {
+      setCopyStatus("Copy");
+    }, 1000);
   };
 
   return (
@@ -56,7 +60,7 @@ export default function ReadmeOutput({ readme }: ReadmeOutputProps) {
         className="mt-4 px-4 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300"
         onClick={copyToClipboard}
       >
-        📋 Copy
+        📋 {copyStatus}
       </button>
     </div>
   );
