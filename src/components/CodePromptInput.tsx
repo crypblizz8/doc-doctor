@@ -47,7 +47,7 @@ export default function CodePromptInput({
       </div>
       <div className="bg-gray-100 p-4 rounded-md h-80 resize">
         {activeTab === "code" ? (
-          <div className="h-full overflow-auto">
+          <div className="h-full overflow-auto rounded-md">
             <CodeEditor
               value={code}
               language="typescript"
@@ -56,6 +56,7 @@ export default function CodePromptInput({
               padding={15}
               style={{
                 fontSize: 14,
+                color: "#4a5568",
                 backgroundColor: "#ffffff",
                 fontFamily:
                   "ui-monospace,SFMono-Regular,SF Mono,Consolas,Liberation Mono,Menlo,monospace",
@@ -68,7 +69,7 @@ export default function CodePromptInput({
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
             placeholder="Enter your custom prompt here..."
-            className="w-full h-full p-2 bg-white border border-gray-300 rounded-md font-mono text-sm text-gray-700 resize-none"
+            className="w-full h-full p-2 bg-white rounded-md font-mono text-sm text-gray-700 resize-none p-4"
           />
         )}
       </div>
