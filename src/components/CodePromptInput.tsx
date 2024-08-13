@@ -45,28 +45,30 @@ export default function CodePromptInput({
           Prompt
         </button>
       </div>
-      <div className="bg-gray-100 p-4 rounded-md h-80 overflow-auto resize">
+      <div className="bg-gray-100 p-4 rounded-md h-80 resize">
         {activeTab === "code" ? (
-          <CodeEditor
-            value={code}
-            language="typescript"
-            placeholder="Enter your example code here."
-            onChange={(evn) => setCode(evn.target.value)}
-            style={{
-              fontSize: 14,
-              color: "#1a202c",
-              backgroundColor: "#ffffff",
-              fontFamily:
-                "ui-monospace,SFMono-Regular,SF Mono,Consolas,Liberation Mono,Menlo,monospace",
-            }}
-            className="w-full h-full p-2 bg-white border border-gray-300 rounded-md font-mono text-sm"
-          />
+          <div className="h-full overflow-auto">
+            <CodeEditor
+              value={code}
+              language="typescript"
+              placeholder="Enter your example code here."
+              onChange={(evn) => setCode(evn.target.value)}
+              padding={15}
+              style={{
+                fontSize: 14,
+                backgroundColor: "#ffffff",
+                fontFamily:
+                  "ui-monospace,SFMono-Regular,SF Mono,Consolas,Liberation Mono,Menlo,monospace",
+                minHeight: "100%",
+              }}
+            />
+          </div>
         ) : (
           <textarea
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
             placeholder="Enter your custom prompt here..."
-            className="w-full h-full p-2 bg-white border border-gray-300 rounded-md font-mono text-sm text-gray-700"
+            className="w-full h-full p-2 bg-white border border-gray-300 rounded-md font-mono text-sm text-gray-700 resize-none"
           />
         )}
       </div>
