@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import "./globals.css";
 import { CSPostHogProvider } from "./providers";
+import Script from 'next/script';
 
 export const metadata: Metadata = {
   title: "Doc Doctor",
@@ -40,6 +41,24 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
+      <head>
+        <Script
+          strategy="afterInteractive"
+          src={`https://www.googletagmanager.com/gtag/js?id=G-W9W66XXQCE`}
+        />
+        <Script
+          id="google-analytics"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'G-W9W66XXQCE');
+            `,
+          }}
+        />
+      </head>
       <CSPostHogProvider>
         <body>{children}</body>
       </CSPostHogProvider>
